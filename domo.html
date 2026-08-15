@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Information</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #16233F;
+      --steel: #2C4A6E;
+      --gold: #C89B3C;
+      --gold-soft: #F3E6C4;
+      --wash: #EEF1F6;
+      --card: #FFFFFF;
+      --line: #DDE3EC;
+      --text: #2A3242;
+      --muted: #5B6472;
+      --stripe: #F5F7FB;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      color: var(--text);
+      background: var(--wash);
+      line-height: 1.6;
+      padding: 32px 16px 60px;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 36px 20px 30px;
+      margin-bottom: 28px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      letter-spacing: 1px;
+      color: var(--ink);
+      margin: 0 0 8px;
+      text-transform: uppercase;
+    }
+
+    header p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px 26px 26px;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 14px rgba(22, 35, 63, 0.05);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .info-grid section { margin-bottom: 0; }
+
+    @media (max-width: 900px) {
+      .info-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    ul.tools {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul.tools li {
+      position: relative;
+      padding: 8px 0 8px 26px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.95rem;
+    }
+
+    ul.tools li:last-child { border-bottom: none; }
+
+    ul.tools li::before {
+      content: "➜";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    ol.steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: step;
+    }
+
+    ol.steps li {
+      counter-increment: step;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 0;
+      font-size: 0.95rem;
+    }
+
+    ol.steps li::before {
+      content: counter(step);
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--steel);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    dl.terms dt {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.95rem;
+      margin-top: 12px;
+    }
+
+    dl.terms dt:first-child { margin-top: 0; }
+
+    dl.terms dd {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    ul.outline {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.95rem;
+    }
+
+    ul.outline > li {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    ul.outline ul {
+      list-style: circle;
+      font-weight: 400;
+      color: var(--text);
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    ul.outline ul li {
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    ul.outline ul ul {
+      list-style: square;
+      padding-left: 18px;
+    }
+
+    .table-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .table-grid { grid-template-columns: 1fr; }
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.88rem;
+    }
+
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 1.05rem;
+      padding-bottom: 10px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    thead th {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) { background: var(--stripe); }
+
+    td.merged {
+      background: var(--gold-soft);
+      color: var(--steel);
+      font-weight: 600;
+    }
+
+    tfoot td {
+      background: var(--steel);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Course Information</h1>
+      <p>ព័ត៌មានលម្អិតអំពីវគ្គសិក្សា Web Development</p>
+    </header>
+
+    <div class="info-grid">
+      <section id="course-tools">
+        <h2>Course Tools</h2>
+        <ul class="tools">
+          <li>Visual Studio Code</li>
+          <li>Google Chrome Browser</li>
+          <li>Git &amp; GitHub</li>
+          <li>Figma Design Tool</li>
+        </ul>
+      </section>
+
+      <section id="learning-steps">
+        <h2>Learning Steps</h2>
+        <ol class="steps">
+          <li>រៀនពី HTML Basic</li>
+          <li>រៀនពី CSS Styling</li>
+          <li>រៀនពី JavaScript</li>
+          <li>អនុវត្តគម្រោងជាក់ស្តែង</li>
+        </ol>
+      </section>
+
+      <section id="web-terms">
+        <h2>Web Terms</h2>
+        <dl class="terms">
+          <dt>HTML</dt>
+          <dd>ភាសាសម្រាប់បង្កើតរចនាសម្ព័ន្ធគេហទំព័រ</dd>
+          <dt>CSS</dt>
+          <dd>ភាសាសម្រាប់តុបតែងលម្អគេហទំព័រ</dd>
+          <dt>JavaScript</dt>
+          <dd>ភាសាសម្រាប់បន្ថែម Interactivity</dd>
+        </dl>
+      </section>
+
+      <section id="course-outline">
+        <h2>Course Outline</h2>
+        <ul class="outline">
+          <li>HTML
+            <ul>
+              <li>Tags &amp; Elements</li>
+              <li>Lists &amp; Tables</li>
+            </ul>
+          </li>
+          <li>CSS
+            <ul>
+              <li>Selectors</li>
+              <li>Flexbox &amp; Grid</li>
+            </ul>
+          </li>
+          <li>JavaScript
+            <ul>
+              <li>DOM Manipulation</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="table-grid">
+      <section id="weekly-schedule">
+        <table>
+          <caption>Weekly Schedule</caption>
+          <thead>
+            <tr>
+              <th>ថ្ងៃ</th>
+              <th>ម៉ោង</th>
+              <th>មុខវិជ្ជា</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ច័ន្ទ</td>
+              <td class="merged" rowspan="2">08:00&nbsp;-&nbsp;10:00</td>
+              <td>HTML</td>
+            </tr>
+            <tr>
+              <td>អង្គារ</td>
+              <td>CSS</td>
+            </tr>
+            <tr>
+              <td>ពុធ</td>
+              <td>13:00&nbsp;-&nbsp;15:00</td>
+              <td>JavaScript</td>
+            </tr>
+            <tr>
+              <td colspan="3">ព្រហស្បតិ៍ - សុក្រ&nbsp;: Project Work</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="student-scores">
+        <table>
+          <caption>Student Score Sample</caption>
+          <thead>
+            <tr>
+              <th>ឈ្មោះ</th>
+              <th>HTML</th>
+              <th>CSS</th>
+              <th>JS</th>
+              <th>មធ្យម</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>សុខា</td>
+              <td>85</td>
+              <td>90</td>
+              <td>78</td>
+              <td>84.3</td>
+            </tr>
+            <tr>
+              <td>ដារា</td>
+              <td>70</td>
+              <td>75</td>
+              <td>80</td>
+              <td>75.0</td>
+            </tr>
+            <tr>
+              <td>ចន្ទនី</td>
+              <td>95</td>
+              <td>92</td>
+              <td>88</td>
+              <td>91.7</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">សរុបចំនួនសិស្ស</td>
+              <td>3&nbsp;នាក់</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+    </div>
+
+    <footer>&copy; 2026 Web Development Course</footer>
+  </div>
+</body>
+</html>
